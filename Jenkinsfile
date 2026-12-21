@@ -7,6 +7,7 @@ pipeline {
     }
 
     stages {
+
         stage('1. Checkout Code') {
             steps {
                 checkout scm
@@ -15,19 +16,19 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat ' "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" app.py'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat ' "C:/Users/STUDENT/AppData/Local/Programs/DockerDesktop/resources/bin/docker" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+                bat '"C:/Users/STUDENT/AppData/Local/Programs/DockerDesktop/resources/bin/docker" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat ' "C:/Users/STUDENT/AppData/Local/Programs/DockerDesktop/resources/bin/docker" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+                bat '"C:/Users/STUDENT/AppData/Local/Programs/DockerDesktop/resources/bin/docker" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
     }
@@ -35,6 +36,10 @@ pipeline {
     post {
         success {
             echo "Pipeline succeeded"
+        }
+
+        failure {
+            echo "Pipeline failed. Check the console output."
         }
     }
 }
