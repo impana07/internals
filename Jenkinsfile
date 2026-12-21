@@ -37,9 +37,5 @@ pipeline {
         success {
             echo "Pipeline succeeded"
         }
-
-        failure {
-            echo "Pipeline failed. Check the console output."
-        }
     }
 }
