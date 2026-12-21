@@ -1,4 +1,4 @@
-ipeline {
+pipeline {
     agent any
 
     environment {
@@ -21,13 +21,13 @@ ipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
     }
